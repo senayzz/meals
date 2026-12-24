@@ -69,6 +69,11 @@ class MealDetailScreen extends ConsumerWidget {
                 height: 300,
                 width: double.infinity,
                 fit: BoxFit.cover,
+                errorBuilder:
+                    (context, error, stackTrace) => const SizedBox(
+                      height: 300,
+                      child: Center(child: Icon(Icons.broken_image, size: 48)),
+                    ),
               ),
             ),
             SizedBox(height: 14),
@@ -84,7 +89,7 @@ class MealDetailScreen extends ConsumerWidget {
               Text(
                 ingredient,
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                  color: Theme.of(context).colorScheme.onBackground,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
             SizedBox(height: 24),
@@ -107,7 +112,7 @@ class MealDetailScreen extends ConsumerWidget {
                   textAlign: TextAlign.center,
 
                   style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: Theme.of(context).colorScheme.onBackground,
+                    color: Theme.of(context).colorScheme.onSurface,
                   ),
                 ),
               ),

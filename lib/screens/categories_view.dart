@@ -8,10 +8,10 @@ import 'package:meals/widgets/category_grid_item.dart';
 
 //Bu bir screen olduğu için screen olarak adlandırıyoruz.
 class CategoriesScreen extends StatefulWidget {
-  const CategoriesScreen({super.key, required this.avaliableMeals});
+  const CategoriesScreen({super.key, required this.availableMeals});
 
   // final void Function(Meal meal) onToggleFavorite;
-  final List<Meal> avaliableMeals;
+  final List<Meal> availableMeals;
 
   @override
   State<CategoriesScreen> createState() => _CategoriesScreenState();
@@ -47,7 +47,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
   void _selectCategory(BuildContext context, Category category) {
     //Seçilen kategoriye (category.id) ait olan tüm yemekleri filteredMeals listesine ekle.
     final filteredMeals =
-        widget.avaliableMeals
+        widget.availableMeals
             .where((meal) => meal.categories.contains(category.id))
             .toList();
     //  Navigator.push(context, route); ikiside aynı eyi yapıyor.
@@ -76,7 +76,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           mainAxisSpacing: 20,
         ),
         children: [
-          // avaliableCateries.map((category) => CategoryGridItem(category: category)).toList
+          // availableCategories.map((category) => CategoryGridItem(category: category)).toList
           //for loopun alternatifi
           for (final category in availableCategories)
             CategoryGridItem(

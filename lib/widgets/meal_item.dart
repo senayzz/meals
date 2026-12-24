@@ -50,6 +50,11 @@ class MealItem extends StatelessWidget {
                 fit: BoxFit.cover,
                 height: 200,
                 width: double.infinity,
+                imageErrorBuilder:
+                    (context, error, stackTrace) => const SizedBox(
+                      height: 200,
+                      child: Center(child: Icon(Icons.broken_image, size: 48)),
+                    ),
               ),
             ),
             Positioned(
